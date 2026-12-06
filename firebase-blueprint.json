@@ -1,0 +1,720 @@
+{
+  "entities": {
+    "ArchiveEntity": {
+      "title": "ArchiveEntity",
+      "description": "Hồ sơ nhân vật nhập vai hoặc thế giới mở Hư Giới do Chủ Sở Hữu lưu trữ.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Mã định danh hiển thị của thực thể (ví dụ #SRPH-042).",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^#[A-Z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Danh xưng chính thức của nhân vật hoặc cõi giới.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "jpSubtitle": {
+          "type": "string",
+          "description": "Phụ đề Hán-Việt hoặc biểu ngữ nguyên bản.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mode": {
+          "type": "string",
+          "description": "Phân khu lưu trữ.",
+          "enum": ["VESSEL // 1:1", "LIMINAL // OPW", "CONTAMINATED // 18+"]
+        },
+        "anomalyClass": {
+          "type": "string",
+          "description": "Cấp độ dị thường.",
+          "enum": ["Safe", "Euclid", "Seraphic"]
+        },
+        "syncRate": {
+          "type": "integer",
+          "description": "Độ đồng điệu từ 0 đến 100."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Lời dẫn tóm tắt hiển thị trên thẻ.",
+          "minLength": 6,
+          "maxLength": 280
+        },
+        "appearance": {
+          "type": "string",
+          "description": "Mô tả hình tướng và diện mạo.",
+          "minLength": 2,
+          "maxLength": 1200
+        },
+        "personality": {
+          "type": "string",
+          "description": "Tính cách hoặc quy luật vận hành.",
+          "minLength": 2,
+          "maxLength": 1200
+        },
+        "lore": {
+          "type": "string",
+          "description": "Hồ sơ điển tích và bối cảnh lưu trữ.",
+          "minLength": 15,
+          "maxLength": 4000
+        },
+        "greeting": {
+          "type": "string",
+          "description": "Lời thoại mở đầu khi khởi tạo nhập vai.",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "secretThought": {
+          "type": "string",
+          "description": "Tâm niệm ẩn giấu hoặc trạng thái ngầm mở khóa qua Thiên Nhãn Soi Tâm.",
+          "minLength": 4,
+          "maxLength": 800
+        },
+        "author": {
+          "type": "string",
+          "description": "Bút danh Điển Quan ghi chép.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "coordinates": {
+          "type": "string",
+          "description": "Tọa độ thu sóng dị thường.",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "tags": {
+          "type": "array",
+          "description": "Danh sách nhãn phân loại (tối đa 15 nhãn)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Đường dẫn ảnh chân dung (https://, tranh mẫu, hoặc ảnh tải từ máy đã nén WebP/JPEG tối đa 350.000 ký tự).",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "avatarPosX": {
+          "type": "integer",
+          "description": "Vị trí căn ngang ảnh hiển thị (0 đến 100%)."
+        },
+        "avatarPosY": {
+          "type": "integer",
+          "description": "Vị trí căn dọc ảnh hiển thị (0 đến 100%)."
+        },
+        "avatarScale": {
+          "type": "integer",
+          "description": "Tỷ lệ thu phóng ảnh hiển thị (100 đến 250%)."
+        },
+        "avatarFit": {
+          "type": "string",
+          "description": "Chế độ lấp khung ảnh hiển thị.",
+          "enum": ["cover", "contain"]
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "Đường dẫn video chuyển động.",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "aiStudioUrl": {
+          "type": "string",
+          "description": "Đường dẫn Google AI Studio gắn kèm nhân vật để người dùng bấm lấy link.",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://.*"
+        },
+        "guideDocUrl": {
+          "type": "string",
+          "description": "Đường dẫn Google Docs hướng dẫn riêng cho nhân vật (nếu có).",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://.*"
+        },
+        "svgArtVariant": {
+          "type": "string",
+          "description": "Biến thể đồ họa vector nguyên bản.",
+          "enum": [
+            "chrome-signage",
+            "klein-wings",
+            "riso-ophanim",
+            "ocular-semaphore",
+            "pole-labyrinth",
+            "seraph-sigil"
+          ]
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Trạng thái công khai cho khách truy cập đọc."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID Firebase của Chủ Sở Hữu tạo bản ghi.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm khởi tạo chuẩn máy chủ."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cập nhật gần nhất chuẩn máy chủ."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "mode",
+        "anomalyClass",
+        "syncRate",
+        "tagline",
+        "appearance",
+        "personality",
+        "lore",
+        "greeting",
+        "author",
+        "coordinates",
+        "tags",
+        "isPublished",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Cấu hình văn bản giao diện, chủ đề mặc định và nhạc nền do Chủ Sở Hữu quản lý.",
+      "type": "object",
+      "properties": {
+        "brandTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "brandSubtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "gateHeadline": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 180
+        },
+        "gateSubtext": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "gateButtonLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "heroHeadline": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 180
+        },
+        "heroDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "footerNote": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 200
+        },
+        "defaultTheme": {
+          "type": "string",
+          "enum": ["daylight", "risograph", "midnight"]
+        },
+        "bgmPreset": {
+          "type": "string",
+          "enum": ["seraphic-chime", "dusk-organ", "rain-wire"]
+        },
+        "bgmVolume": {
+          "type": "integer"
+        },
+        "customTags": {
+          "type": "array"
+        },
+        "guideDocUrl": {
+          "type": "string",
+          "description": "Đường dẫn Google Docs hướng dẫn sử dụng do Chủ Quán soạn.",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://.*"
+        },
+        "aiStudioUrl": {
+          "type": "string",
+          "description": "Đường dẫn Google AI Studio mặc định của kho lưu trữ.",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://.*"
+        },
+        "blueScreenSkyImageUrl": {
+          "type": "string",
+          "description": "Đường dẫn ảnh hiển thị tại khung BLUE SCREEN SKY // 04:44:00 trên màn hình cổng vào (https://, tranh mẫu, hoặc ảnh tải từ máy đã nén).",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "blueScreenSkyPosX": {
+          "type": "integer",
+          "description": "Vị trí căn ngang ảnh Blue Screen Sky (0 đến 100%)."
+        },
+        "blueScreenSkyPosY": {
+          "type": "integer",
+          "description": "Vị trí căn dọc ảnh Blue Screen Sky (0 đến 100%)."
+        },
+        "blueScreenSkyScale": {
+          "type": "integer",
+          "description": "Tỷ lệ thu phóng ảnh Blue Screen Sky (100 đến 250%)."
+        },
+        "gateDisplayImageUrl": {
+          "type": "string",
+          "description": "Đường dẫn ảnh hiển thị tại khung Tư Liệu Quan Trắc trên màn hình cổng vào chính (https://, tranh mẫu, hoặc ảnh tải từ máy đã nén).",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "gateDisplayPosX": {
+          "type": "integer",
+          "description": "Vị trí căn ngang ảnh cổng vào (0 đến 100%)."
+        },
+        "gateDisplayPosY": {
+          "type": "integer",
+          "description": "Vị trí căn dọc ảnh cổng vào (0 đến 100%)."
+        },
+        "gateDisplayScale": {
+          "type": "integer",
+          "description": "Tỷ lệ thu phóng ảnh cổng vào (100 đến 250%)."
+        },
+        "heroDisplayImageUrl": {
+          "type": "string",
+          "description": "Đường dẫn ảnh hiển thị tại khung Đại Sảnh lưu trữ (https://, tranh mẫu, hoặc ảnh tải từ máy đã nén).",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "heroDisplayPosX": {
+          "type": "integer",
+          "description": "Vị trí căn ngang ảnh Đại Sảnh (0 đến 100%)."
+        },
+        "heroDisplayPosY": {
+          "type": "integer",
+          "description": "Vị trí căn dọc ảnh Đại Sảnh (0 đến 100%)."
+        },
+        "heroDisplayScale": {
+          "type": "integer",
+          "description": "Tỷ lệ thu phóng ảnh Đại Sảnh (100 đến 250%)."
+        },
+        "pageBgImageUrl": {
+          "type": "string",
+          "description": "Đường dẫn ảnh nền tổng phía sau toàn trang (https://, tranh mẫu, hoặc ảnh tải từ máy đã nén).",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "pageBgPosX": {
+          "type": "integer",
+          "description": "Vị trí căn ngang ảnh nền toàn trang (0 đến 100%)."
+        },
+        "pageBgPosY": {
+          "type": "integer",
+          "description": "Vị trí căn dọc ảnh nền toàn trang (0 đến 100%)."
+        },
+        "pageBgScale": {
+          "type": "integer",
+          "description": "Tỷ lệ thu phóng ảnh nền toàn trang (100 đến 250%)."
+        },
+        "pageBgOpacity": {
+          "type": "integer",
+          "description": "Độ rõ hiển thị ảnh nền toàn trang (10 đến 100%)."
+        },
+        "pageBgBlur": {
+          "type": "integer",
+          "description": "Độ mờ làm dịu ảnh nền toàn trang (0 đến 16 px)."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandTitle",
+        "brandSubtitle",
+        "gateHeadline",
+        "gateSubtext",
+        "gateButtonLabel",
+        "heroHeadline",
+        "heroDescription",
+        "footerNote",
+        "defaultTheme",
+        "bgmPreset",
+        "bgmVolume",
+        "customTags",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Bản ghi định danh Điển Quan tối cao.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "PasserbyProfile": {
+      "title": "PasserbyProfile",
+      "description": "Hồ sơ công khai phi-PII của Người Sang Đường (biệt danh, mã gọi, danh hiệu, ảnh đại diện, tiểu sử).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID Firebase của người dùng sở hữu hồ sơ.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Tên hiển thị hoặc biệt danh của Người Sang Đường.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "callsign": {
+          "type": "string",
+          "description": "Mã tín hiệu định danh bắt đầu bằng @.",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^@[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Danh hiệu tùy chọn của Người Sang Đường.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "bio": {
+          "type": "string",
+          "description": "Tiểu sử hoặc ghi chú tín hiệu cá nhân.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Ảnh đại diện (https://, tranh mẫu, hoặc ảnh tải từ máy đã nén).",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "favoriteFrequency": {
+          "type": "string",
+          "description": "Tần số hoặc mốc thời gian yêu thích.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "callsign", "createdAt", "updatedAt"]
+    },
+    "SavedEntityRecord": {
+      "title": "SavedEntityRecord",
+      "description": "Bản ghi lưu (bookmark) một hồ sơ nhân vật của Người Sang Đường để ổn định tần số.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "entityDocId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "entityDisplayId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^#[A-Z0-9\\-]+$"
+        },
+        "entityName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "entityDocId", "entityDisplayId", "entityName", "createdAt"]
+    },
+    "EntityLike": {
+      "title": "EntityLike",
+      "description": "Lượt bấm thích (cộng hưởng) của một người dùng trên hồ sơ nhân vật.",
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["entityId", "userId", "createdAt"]
+    },
+    "EntityComment": {
+      "title": "EntityComment",
+      "description": "Bình luận tín hiệu của Người Sang Đường hoặc Chủ Quán trên hồ sơ nhân vật.",
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "authorCallsign": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^@[a-zA-Z0-9_\\-]+$"
+        },
+        "authorTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "isOwnerAuthor": {
+          "type": "boolean"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "entityId",
+        "userId",
+        "authorName",
+        "isOwnerAuthor",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AgeVerificationRequest": {
+      "title": "AgeVerificationRequest",
+      "description": "Hồ sơ gửi ảnh minh chứng xác minh độ tuổi (Nhân Tính) của Người Sang Đường gửi trực tiếp vào Hòm Thư Chủ Quán để xét duyệt quyền truy cập Tần Số Ô Nhiễm.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID Firebase của người gửi yêu cầu xác minh.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requesterName": {
+          "type": "string",
+          "description": "Tên hiển thị Người Sang Đường khi gửi minh chứng.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "requesterCallsign": {
+          "type": "string",
+          "description": "Mã gọi tín hiệu của người gửi.",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^@[a-zA-Z0-9_\\-]+$"
+        },
+        "declaredBirthYear": {
+          "type": "integer",
+          "description": "Năm sinh khai báo (1920 đến 2015)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Ghi chú tùy chọn gửi kèm Chủ Quán.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "proofImageUrl": {
+          "type": "string",
+          "description": "Ảnh minh chứng độ tuổi đã nén dạng data:image/...;base64 (tối đa 350.000 ký tự). Chỉ người gửi và Chủ Quán được xem; Chủ Quán có thể xóa ảnh sau khi duyệt.",
+          "minLength": 30,
+          "maxLength": 350000
+        },
+        "status": {
+          "type": "string",
+          "description": "Trạng thái xét duyệt của Chủ Quán.",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "ownerReply": {
+          "type": "string",
+          "description": "Phản hồi hoặc lý do duyệt/từ chối từ Chủ Quán.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "reviewedBy": {
+          "type": "string",
+          "description": "UID Chủ Quán đã xét duyệt yêu cầu.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "requesterName",
+        "requesterCallsign",
+        "status",
+        "submittedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConnectionProbe": {
+      "title": "ConnectionProbe",
+      "description": "Tài liệu kiểm tra kết nối máy chủ Firestore khi khởi động.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/entities/{entityId}": {
+      "schema": { "$ref": "#/entities/ArchiveEntity" },
+      "description": "Danh sách nhân vật và cõi giới phổ thông (Tần Số Đơn & Vùng Nhiễu Sóng) công khai cho khách đọc, chỉ Chủ Sở Hữu mới được thêm, sửa, xóa."
+    },
+    "/entities/{entityId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/EntityLike" },
+      "description": "Lượt thích của từng Người Sang Đường trên hồ sơ nhân vật phổ thông (mỗi người tối đa 1 lượt theo UID)."
+    },
+    "/entities/{entityId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/EntityComment" },
+      "description": "Bình luận trên hồ sơ nhân vật phổ thông (đọc công khai, tạo/sửa/xóa bởi chính tác giả đã xác thực, Chủ Quán có quyền xóa kiểm duyệt)."
+    },
+    "/contaminatedEntities/{entityId}": {
+      "schema": { "$ref": "#/entities/ArchiveEntity" },
+      "description": "Kho hồ sơ Tần Số Ô Nhiễm (CONTAMINATED // 18+) — chỉ tài khoản đã được Chủ Quán duyệt xác minh độ tuổi (ageVerifications/{uid}.status == 'approved') hoặc Chủ Quán mới có quyền đọc."
+    },
+    "/contaminatedEntities/{entityId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/EntityLike" },
+      "description": "Lượt thích trên hồ sơ Tần Số Ô Nhiễm — chỉ dành cho tài khoản đã xác minh độ tuổi hoặc Chủ Quán."
+    },
+    "/contaminatedEntities/{entityId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/EntityComment" },
+      "description": "Bình luận trên hồ sơ Tần Số Ô Nhiễm — chỉ dành cho tài khoản đã xác minh độ tuổi hoặc Chủ Quán."
+    },
+    "/ageVerifications/{userId}": {
+      "schema": { "$ref": "#/entities/AgeVerificationRequest" },
+      "description": "Hòm Thư Xác Minh Độ Tuổi của Chủ Quán: mỗi người dùng gửi tối đa 1 hồ sơ minh chứng ảnh theo UID, chỉ người gửi và Chủ Quán được đọc; chỉ Chủ Quán được duyệt/từ chối/thu hồi."
+    },
+    "/passerbyProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PasserbyProfile" },
+      "description": "Hồ sơ Người Sang Đường riêng tư theo UID (phi-PII, chỉ chủ tài khoản hoặc Chủ Quán được đọc, chỉ chủ tài khoản được sửa)."
+    },
+    "/passerbyProfiles/{userId}/savedEntities/{entityId}": {
+      "schema": { "$ref": "#/entities/SavedEntityRecord" },
+      "description": "Danh sách hồ sơ nhân vật đã lưu (bookmark) của Người Sang Đường."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Cấu hình toàn trang (configId = main), khách đọc công khai, chỉ Chủ Sở Hữu được ghi."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Bảng tra cứu quyền Chủ Sở Hữu theo UID."
+    },
+    "/test/{probeId}": {
+      "schema": { "$ref": "#/entities/ConnectionProbe" },
+      "description": "Đường dẫn kiểm tra kết nối khởi động."
+    }
+  }
+}
